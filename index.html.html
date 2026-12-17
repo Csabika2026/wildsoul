@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WILD SOUL – Live Loud. Stay Wild.</title>
+<style>
+:root{--bg:#0a0a0b;--card:#141416;--line:#26262a;--tx:#ececee;--mu:#9a9aa2;--red:#b3122e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 Georgia,'Times New Roman',serif;overflow-x:hidden}
+h1,h2,h3,nav,button,.tag{font-family:'Helvetica Neue',Arial,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:14px;padding:12px 5vw;background:rgba(10,10,11,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font:800 18px 'Helvetica Neue',Arial,sans-serif;letter-spacing:.3em;color:#fff;text-decoration:none}.logo b{color:var(--red)}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--mu);text-decoration:none;font-size:12px;letter-spacing:.16em;padding:8px 10px;border-bottom:2px solid transparent;transition:.3s}
+nav a:hover,nav a.on{color:#fff;border-color:var(--red)}
+#q{background:#111;border:1px solid var(--line);color:var(--tx);padding:8px 14px;border-radius:99px;font-size:14px;width:200px;max-width:100%}
+#q:focus{outline:none;border-color:var(--red)}
+.page{display:none;animation:in .8s ease}.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1}}
+.hero{position:relative;min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 6vw;overflow:hidden;background:#050506}
+.bg{position:absolute;inset:-6%;background:radial-gradient(ellipse at 50% 85%,rgba(179,18,46,.28),transparent 55%),radial-gradient(ellipse at 20% 30%,#1c1d20,transparent 60%),linear-gradient(#0b0c0e,#050506);background-size:cover;background-position:center;animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.08) translateX(-2%)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,5,6,.55),rgba(5,5,6,.35) 50%,var(--bg))}
+.hero>*:not(.bg){position:relative;z-index:2}
+.hero h1{font-size:clamp(44px,12vw,120px);letter-spacing:.18em;font-weight:800;text-shadow:0 0 60px rgba(179,18,46,.5)}
+.slo{color:var(--red);letter-spacing:.4em;font:700 13px 'Helvetica Neue',Arial,sans-serif;margin:8px 0 18px}
+.hero p{color:#cfcfd4;font-style:italic;margin-bottom:30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{background:transparent;color:#fff;border:1px solid #666;padding:13px 24px;font-size:12px;letter-spacing:.18em;cursor:pointer;transition:.3s;text-decoration:none;display:inline-block}
+.btn:hover,.btn.f{background:var(--red);border-color:var(--red);box-shadow:0 0 30px rgba(179,18,46,.5)}
+.gt{position:fixed;width:46px;opacity:.07;pointer-events:none;z-index:1;fill:#fff;animation:fl 14s ease-in-out infinite alternate}
+.g1{left:1vw;top:30vh}.g2{right:1vw;top:60vh;animation-delay:-7s}
+@keyframes fl{to{transform:translateY(-30px) rotate(8deg)}}
+section{padding:64px 5vw;max-width:1200px;margin:auto}
+h2{font-size:12px;letter-spacing:.35em;color:var(--red);margin-bottom:22px;text-transform:uppercase}
+.rv{opacity:0;transform:translateY(24px);transition:1s}.rv.v{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);overflow:hidden;transition:.4s;display:flex;flex-direction:column}
+.card:hover{border-color:#4a1520;box-shadow:0 10px 40px rgba(179,18,46,.15);transform:translateY(-3px)}
+.im{aspect-ratio:2/3;overflow:hidden;position:relative;background:linear-gradient(160deg,#1d1d21,#0d0d0f)}
+.im.sq{aspect-ratio:1}.im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.card:hover img{transform:scale(1.06)}
+.fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font:700 18px 'Helvetica Neue',Arial,sans-serif;letter-spacing:.08em;color:#d6d6da;background:radial-gradient(circle at 50% 120%,rgba(179,18,46,.35),transparent 60%)}
+.cb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{font-size:16px}.tag{font-size:11px;letter-spacing:.14em;color:var(--red)}.cb p{font-size:13.5px;color:var(--mu)}.sm{font-size:12.5px;color:#b9b9c0}
+.lk{margin-top:auto;display:flex;gap:12px;font:12px Arial,sans-serif}.lk a{color:#fff;border-bottom:1px solid var(--red);text-decoration:none;padding-bottom:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{border:1px solid var(--line);background:#111;color:var(--mu);padding:8px 16px;border-radius:99px;font-size:12px;cursor:pointer;letter-spacing:.06em;transition:.3s}
+.chip:hover,.chip.on{color:#fff;border-color:var(--red);background:#1a0a0e}
+.song{background:linear-gradient(120deg,#16090d,#101012);border:1px solid #3a1620;padding:28px;font-size:clamp(20px,4vw,30px)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pagehead{padding:60px 5vw 0;max-width:1200px;margin:auto}.pagehead h1{font-size:clamp(30px,6vw,52px);letter-spacing:.1em}
+.pagehead p{color:var(--mu)}
+#res{min-height:120px}#res .card{max-width:340px}
+#sr{display:none;position:fixed;inset:calc(env(safe-area-inset-top,0px) + 60px) 0 0 0;z-index:30;background:rgba(8,8,9,.97);overflow:auto;padding:20px 5vw}
+.sh{display:flex;justify-content:space-between;align-items:center}
+footer{text-align:center;padding:50px 5vw;color:var(--mu);font-size:12px;letter-spacing:.3em;border-top:1px solid var(--line)}
+@media(max-width:700px){.big{grid-template-columns:1fr}nav{margin-left:0;width:100%;justify-content:space-between}#q{flex:1;width:auto}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.hero{min-height:80vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg class="gt g1" viewBox="0 0 24 64"><path d="M11 0h2v30h-2zM8 30h8l2 8-2 4v10l-3 12h-2l-3-12V42l-2-4z"/></svg>
+<svg class="gt g2" viewBox="0 0 24 64"><path d="M11 0h2v30h-2zM8 30h8l2 8-2 4v10l-3 12h-2l-3-12V42l-2-4z"/></svg>
+<header><a class="logo" href="#kezdolap" data-go="kezdolap">WILD<b>·</b>SOUL</a>
+<nav><a href="#kezdolap" data-p="kezdolap" data-go="kezdolap">KEZDŐLAP</a><a href="#rockzene" data-p="rockzene" data-go="rockzene">ROCKZENE</a><a href="#rockfilmek" data-p="rockfilmek" data-go="rockfilmek">ROCKFILMEK</a><a href="#felfedezes" data-p="felfedezes" data-go="felfedezes">FELFEDEZÉS</a></nav>
+<input id="q" type="search" placeholder="Keresés: zenekar, dal, album, film…" aria-label="Keresés"></header>
+<div id="sr"><div class="sh"><h2 id="srt">Találatok</h2><button class="btn" id="sc">BEZÁR ✕</button></div><div class="grid" id="sg"></div></div>
+
+<main>
+<div class="page" id="kezdolap">
+<div class="hero"><div class="bg" id="hbg"></div>
+<h1>WILD SOUL</h1><div class="slo">LIVE LOUD. STAY WILD.</div><p>Fedezd fel a rock világát.</p>
+<p style="max-width:520px;margin-top:-14px">Üdvözlünk a WILD SOUL világában – legendás zenekarok, felejthetetlen albumok és a legjobb rockfilmek egy helyen.</p><div class="btns"><a class="btn f" href="#rockzene" data-go="rockzene">ZENÉK FELFEDEZÉSE</a><a class="btn" href="#rockfilmek" data-go="rockfilmek">FILMEK FELFEDEZÉSE</a></div></div>
+<section class="rv"><h2>Kiemelt zenekar</h2><div class="big" id="hb"></div></section>
+<section class="rv"><h2>Kiemelt album</h2><div class="big" id="hal"></div></section>
+<section class="rv"><h2>A nap rockdala</h2><div class="song" id="hs"></div></section>
+<section class="rv"><h2>Ajánlott rockfilm</h2><div class="big" id="hm"></div></section>
+<section class="rv"><h2>Legendás albumok</h2><div class="grid" id="ha"></div></section>
+</div>
+
+<div class="page" id="rockzene"><div class="pagehead"><h2>Rockzene</h2><h1>Zenekarok és műfajok</h1><p>Válassz műfajt, vagy böngészd a legendákat.</p></div>
+<section><div class="chips" id="gc"></div><div class="grid" id="bg"></div></section></div>
+
+<div class="page" id="rockfilmek"><div class="pagehead"><h2>Rockfilmek</h2><h1>Filmek a zene szerelmeseinek</h1></div>
+<section><div class="grid" id="mg"></div></section></div>
+
+<div class="page" id="felfedezes"><div class="pagehead"><h2>Felfedezés</h2><h1>Mit hallgassunk ma?</h1><p>Egy kattintás, egy véletlen ajánlás.</p></div>
+<section><div class="btns" style="justify-content:flex-start;margin-bottom:30px">
+<button class="btn" data-d="b">FEDEZZ FEL EGY ZENEKART</button><button class="btn" data-d="a">FEDEZZ FEL EGY ALBUMOT</button><button class="btn" data-d="s">FEDEZZ FEL EGY ROCKDALT</button><button class="btn" data-d="m">FEDEZZ FEL EGY FILMET</button></div>
+<div id="res"></div></section></div>
+</main>
+<footer>LIVE LOUD. STAY WILD.</footer>
+
+<script>
+// ===== KÉPEK: ide illeszd be a valódi képek URL-jét vagy data URI-ját =====
+const WOLF_BG=""; // pl. "wolf-fog-forest.jpg" – valódi farkasfotó a nyitóképhez
+const IMG={band:{},album:{},movie:{}}; // pl. IMG.movie["Whiplash"]="whiplash.jpg"; IMG.band["Queen"]="queen.jpg"; IMG.album["Nevermind"]="nevermind.jpg"
+// ========================================================================
+const G=["Klasszikus rock","Hard rock","Heavy metal","Alternatív rock","Punk rock","Indie rock","Grunge","Pop rock"];
+const B=[
+["AC/DC","Hard rock","Ausztrál hard rock zenekar, az energikus riffek és a tomboló koncertek mestere.",["Back in Black","Highway to Hell","Thunderstruck"],["Back in Black","Highway to Hell"],["Guns N' Roses","Aerosmith"]],
+["Metallica","Heavy metal","A thrash metal úttörői, a műfaj egyik legnagyobb nemzetközi neve.",["Enter Sandman","One","Nothing Else Matters"],["Master of Puppets","Metallica (The Black Album)"],["Iron Maiden","Megadeth"]],
+["Queen","Klasszikus rock","Freddie Mercury zenekara: operai pompa, stadionhimnuszok, utánozhatatlan hang.",["Bohemian Rhapsody","We Will Rock You","Don't Stop Me Now"],["A Night at the Opera","News of the World"],["Led Zeppelin","Pink Floyd"]],
+["Nirvana","Grunge","A seattle-i grunge szimbóluma, amely egy egész generáció hangja lett.",["Smells Like Teen Spirit","Come as You Are","Lithium"],["Nevermind","In Utero"],["Pearl Jam","Alice in Chains"]],
+["Guns N' Roses","Hard rock","Los Angeles-i hard rock legenda nyers energiával és ikonikus gitárszólókkal.",["Sweet Child O' Mine","Welcome to the Jungle","November Rain"],["Appetite for Destruction","Use Your Illusion I"],["AC/DC","Aerosmith"]],
+["Linkin Park","Alternatív rock","Rock, elektronika és rap ötvözete, amely a 2000-es évek egyik meghatározó hangja.",["In the End","Numb","Faint"],["Hybrid Theory","Meteora"],["Bring Me The Horizon","Papa Roach"]],
+["The Rolling Stones","Klasszikus rock","Több mint hat évtizede a rock and roll élő klasszikusai.",["(I Can't Get No) Satisfaction","Paint It Black","Start Me Up"],["Sticky Fingers","Exile on Main St."],["The Who","Led Zeppelin"]],
+["Bon Jovi","Pop rock","New Jersey-i himnuszok, amelyeket a stadionok együtt énekelnek.",["Livin' on a Prayer","It's My Life","Bad Medicine"],["Slippery When Wet","Keep the Faith"],["Def Leppard","Scorpions"]],
+["Scorpions","Hard rock","Német rockzenekar, a „Wind of Change” a határokon túl is ismert.",["Wind of Change","Still Loving You","Rock You Like a Hurricane"],["Blackout","Love at First Sting"],["Bon Jovi","Whitesnake"]],
+["Green Day","Punk rock","Kaliforniai pop-punk, gyors dalok és lázadó szövegek.",["Basket Case","American Idiot","Boulevard of Broken Dreams"],["Dookie","American Idiot"],["Blink-182","The Offspring"]],
+["Arctic Monkeys","Indie rock","Sheffieldi indie rock sikertörténet, szellemes szövegekkel.",["Do I Wanna Know?","R U Mine?","505"],["AM","Whatever People Say I Am, That's What I'm Not"],["The Strokes","Kings of Leon"]],
+["Red Hot Chili Peppers","Alternatív rock","Funk, rock és punk keveréke kaliforniai lazasággal.",["Californication","Under the Bridge","Can't Stop"],["Blood Sugar Sex Magik","Californication"],["Foo Fighters","Rage Against the Machine"]],
+["Foo Fighters","Alternatív rock","Dave Grohl zenekara: őszinte, erőteljes stadionrock.",["Everlong","Best of You","The Pretender"],["The Colour and the Shape","Wasting Light"],["Nirvana","Pearl Jam"]],
+["Led Zeppelin","Klasszikus rock","A hard rock és a heavy metal egyik alapító zenekara.",["Stairway to Heaven","Whole Lotta Love","Kashmir"],["Led Zeppelin IV","Physical Graffiti"],["Pink Floyd","Deep Purple"]],
+["Pink Floyd","Klasszikus rock","Progresszív rock víziók, hatalmas hangzásvilág és koncepcióalbumok.",["Comfortably Numb","Wish You Were Here","Time"],["The Dark Side of the Moon","The Wall"],["Led Zeppelin","Queen"]],
+["Iron Maiden","Heavy metal","Brit heavy metal legenda: dallamos gitárharmóniák és epikus dalok.",["The Trooper","Run to the Hills","Fear of the Dark"],["The Number of the Beast","Powerslave"],["Metallica","Judas Priest"]]];
+const M=[
+["School of Rock","2003","Vígjáték, zenés","6+","Egy lelkes helyettes tanár rockbandává kovácsolja az osztályát."],
+["Sing Street","2016","Dráma, zenés","12+","Dublin, 1985: egy fiú zenekart alapít, hogy lenyűgözzön egy lányt."],
+["Bohemian Rhapsody","2018","Életrajzi, dráma","12+","A Queen és Freddie Mercury története a Live Aid felé vezető úton."],
+["Yesterday","2019","Vígjáték, zenés","12+","Egy zenész egy olyan világban ébred, ahol senki sem ismeri a Beatlest."],
+["Rocketman","2019","Életrajzi, zenés","16+","Elton John látványos, őszinte életútja a hírnévig és vissza."],
+["Elvis","2022","Életrajzi, dráma","12+","A Király felemelkedése Baz Luhrmann káprázatos feldolgozásában."],
+["Almost Famous","2000","Dráma, vígjáték","12+","Egy tinédzser újságíró turnéra indul egy feltörekvő rockbandával."],
+["Wayne's World","1992","Vígjáték","12+","Két rajongó közösségi tévéműsora hirtelen országos sláger lesz."],
+["Whiplash","2014","Dráma, zenés","16+","Egy dobos és könyörtelen tanára között az őrület határán zajlik a harc."],
+["A Hard Day's Night","1964","Zenés vígjáték","Minden korosztály","A Beatles egy lázas napja – a klasszikus, amely a zenei filmet újradefiniálta."]];
+const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q),sp=q=>"https://open.spotify.com/search/"+encodeURIComponent(q);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function im(kind,key,sq){const w=E("div","im"+(sq?" sq":""));w.append(E("div","fb",key));const u=IMG[kind][key];if(u){const i=new Image();i.alt=key;i.loading="lazy";i.onload=()=>{w.innerHTML="";w.append(i)};i.src=u}return w}
+function bandCard(b){const c=E("div","card");c.append(im("band",b[0],1));const x=E("div","cb",`<span class="tag">${b[1].toUpperCase()}</span><h3>${b[0]}</h3><p>${b[2]}</p><div class="sm"><b>Dalok:</b> ${b[3].join(", ")}</div><div class="sm"><b>Albumok:</b> ${b[4].join(", ")}</div><div class="lk"><a target="_blank" rel="noopener" href="${sp(b[0])}">Spotify</a><a target="_blank" rel="noopener" href="${yt(b[0])}">YouTube</a></div>`);c.append(x);return c}
+function albumCard(n,b){const c=E("div","card");c.append(im("album",n,1));c.append(E("div","cb",`<span class="tag">ALBUM</span><h3>${n}</h3><p>${b[0]}</p><div class="lk"><a target="_blank" rel="noopener" href="${sp(n+" "+b[0])}">Spotify</a><a target="_blank" rel="noopener" href="${yt(n+" "+b[0]+" album")}">YouTube</a></div>`));return c}
+function songCard(s,b){const c=E("div","card");c.append(E("div","cb",`<span class="tag">ROCKDAL</span><h3>${s}</h3><p>${b[0]}</p><div class="lk"><a target="_blank" rel="noopener" href="${sp(s+" "+b[0])}">Spotify</a><a target="_blank" rel="noopener" href="${yt(s+" "+b[0])}">YouTube</a></div>`));return c}
+function movieCard(m){const c=E("div","card");c.append(im("movie",m[0]));c.append(E("div","cb",`<span class="tag">${m[2].toUpperCase()}</span><h3>${m[0]} <span style="color:#888;font-weight:400">(${m[1]})</span></h3><p>${m[4]}</p><div class="sm">Korhatár (ajánlott): ${m[3]}</div><div class="lk"><a target="_blank" rel="noopener" href="${yt(m[0]+" "+m[1]+" official trailer")}">Előzetes ▶</a></div>`));return c}
+const albums=[];B.forEach(b=>b[4].forEach(a=>albums.push([a,b])));
+const songs=[];B.forEach(b=>b[3].forEach(s=>songs.push([s,b])));
+function fill(id,items){const t=$(id);t.innerHTML="";items.forEach(i=>t.append(i))}
+// Kezdőlap
+if(WOLF_BG)$("#hbg").style.backgroundImage=`linear-gradient(rgba(5,5,6,.3),rgba(5,5,6,.3)),url(${WOLF_BG})`;
+const day=Math.floor(Date.now()/864e5);
+fill("#hb",[bandCard(B[day%B.length])]);
+const ds=songs[day%songs.length];$("#hs").innerHTML=`<b>${ds[0]}</b><div style="font-size:15px;color:var(--mu);margin:6px 0 14px">${ds[1][0]}</div><div class="lk"><a target="_blank" rel="noopener" href="${sp(ds[0]+" "+ds[1][0])}">Spotify</a> <a target="_blank" rel="noopener" href="${yt(ds[0]+" "+ds[1][0])}">YouTube</a></div>`;
+$("#hs .lk").style.cssText="display:flex;gap:16px;font-size:13px";
+fill("#hm",[movieCard(M[day%M.length])]);
+const fa=albums[(day*3+1)%albums.length];fill("#hal",[albumCard(fa[0],fa[1])]);
+fill("#ha",[0,3,13,14,1,4,6,10].map(i=>albumCard(B[i][4][0],B[i])));
+// Rockzene
+const gc=$("#gc");function showG(g){fill("#bg",B.filter(b=>!g||b[1]===g).map(bandCard));[...gc.children].forEach(c=>c.classList.toggle("on",c.dataset.g===(g||"")))}
+[["","Összes"],...G.map(g=>[g,g])].forEach(([g,l])=>{const c=E("button","chip",l);c.dataset.g=g;c.onclick=()=>showG(g);gc.append(c)});showG("");
+fill("#mg",M.map(movieCard));
+// Felfedezés
+function disc(t){const r=$("#res");r.innerHTML="";let c,extra="";
+if(t==="b"){const b=rnd(B);c=bandCard(b);extra=`Ha szereted ezt: <b>${b[0]}</b>, próbáld ki: <b>${b[5].join(", ")}</b>`}
+else if(t==="a"){const a=rnd(albums);c=albumCard(a[0],a[1]);extra=`Hasonló előadók: <b>${a[1][5].join(", ")}</b>`}
+else if(t==="s"){const s=rnd(songs);c=songCard(s[0],s[1]);extra=`Hasonló előadók: <b>${s[1][5].join(", ")}</b>`}
+else{c=movieCard(rnd(M))}
+r.append(c);if(extra){const p=E("p","sm",extra);p.style.marginTop="16px";r.append(p)}}
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>disc(b.dataset.d));disc("b");
+// Keresés
+const q=$("#q"),sr=$("#sr");
+function search(){const v=q.value.trim().toLowerCase();if(!v){sr.style.display="none";return}
+const out=[];B.forEach(b=>{if(b[0].toLowerCase().includes(v)||b[1].toLowerCase().includes(v))out.push(bandCard(b))});
+albums.forEach(a=>{if(a[0].toLowerCase().includes(v))out.push(albumCard(a[0],a[1]))});
+songs.forEach(s=>{if(s[0].toLowerCase().includes(v))out.push(songCard(s[0],s[1]))});
+M.forEach(m=>{if(m[0].toLowerCase().includes(v)||m[2].toLowerCase().includes(v))out.push(movieCard(m))});
+$("#srt").textContent=out.length?`Találatok (${out.length})`:"Nincs találat";fill("#sg",out);sr.style.display="block"}
+q.oninput=search;$("#sc").onclick=()=>{q.value="";sr.style.display="none"};
+// Navigáció
+const PG=["kezdolap","rockzene","rockfilmek","felfedezes"];
+function go(id){if(!PG.includes(id))id="kezdolap";if(location.hash!=="#"+id){try{history.replaceState(null,"","#"+id)}catch(e){location.hash=id}}route(id)}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();go(a.dataset.go)}});
+function route(forced){const p=typeof forced==="string"?forced:(location.hash||"#kezdolap").slice(1);const id=PG.includes(p)?p:"kezdolap";
+document.querySelectorAll(".page").forEach(e=>e.classList.toggle("on",e.id===id));
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===id));
+sr.style.display="none";scrollTo(0,0);io()}
+addEventListener("hashchange",()=>route());
+const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("v");ob.unobserve(e.target)}}),{threshold:.1});
+function io(){document.querySelectorAll(".rv").forEach(e=>{e.classList.remove("v");ob.observe(e)});setTimeout(()=>document.querySelectorAll(".rv").forEach(e=>e.classList.add("v")),1500)}
+addEventListener("scroll",()=>{$("#hbg").style.translate="0 "+(scrollY*.12)+"px"},{passive:true});
+route();
+</script></body></html>
